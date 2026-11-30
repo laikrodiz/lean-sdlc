@@ -122,7 +122,7 @@ def upgrade_text(text: str, replacement: str) -> str:
     if actual == expected:
         return text
     # Upgrade only the exact released managed blocks, preserving project-owned text.
-    if actual and hashlib.sha256(actual.replace("\r\n", "\n").encode()).hexdigest() in {"b753083881bf342f9cd753452b71ef300bed95b0814c279f9ea346168481fe3c", "55401707368b2fec44b85d631c08050c474997ce8af8436ffc49977197b56cc0"}:
+    if actual and hashlib.sha256(actual.replace("\r\n", "\n").encode()).hexdigest() in {"fd79bb5d1e7dcf17f808f6d84451a64bf7bf813f1a14cd2c2690affe8a517431", "b753083881bf342f9cd753452b71ef300bed95b0814c279f9ea346168481fe3c", "55401707368b2fec44b85d631c08050c474997ce8af8436ffc49977197b56cc0"}:
         return repair_text(text, expected)
     if "Lean-SDLC" in text or "$lean-sdlc" in text or START_MARKER in text or END_MARKER in text:
         raise StartupContractError(

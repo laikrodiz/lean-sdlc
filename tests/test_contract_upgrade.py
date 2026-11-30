@@ -56,6 +56,14 @@ class ContractUpgradeTests(unittest.TestCase):
         self.assertNotEqual(self.upgrade().returncode, 0)
         self.assertEqual(self.agents.read_text(), modified)
 
+    def test_v1462_portability_upgrade_keeps_custom_rules(self) -> None:
+        old = (BASELINE.parent / "AGENTS-v1.46.2.txt").read_text()
+        custom = "\nMy custom instructions.\n"
+        self.agents.write_text(old + custom)
+        result = self.upgrade()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.agents.read_text(), self.current + custom)
+
     def test_upgrade_preserves_custom_text_permissions_and_project_data(self) -> None:
         prefix = "# Custom project rules\r\n\r\nUse American English.\r\n"
         suffix = "\r\n## Device calibration\r\nPreserve offset 1.25 and café labels.\r\n"

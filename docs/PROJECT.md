@@ -39,6 +39,6 @@ Hosted task services, dashboards, telemetry, and automatic discovery or proposal
 ## Current stage and version
 
 - Stage: Evolution.
-- Version: 1.46.2.
-- Version goal: Separate the requested change from its observable completion conditions without repeating the title in task views.
+- Version: 1.47.0.
+- Version goal: Preserve session ownership across supported host routes and apply native launch checks only to the matching host.
 - Exit evidence: Require fresh [candidate checks](OPERATIONS.md), version checks, exact remote commit and tag on `origin/main`, and byte-for-byte installed/source equality. Confirm selected-repository isolation, upgrade and structural checks, a live support-profile check, and final ledger reconciliation.

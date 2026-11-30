@@ -1644,7 +1644,8 @@ class TaskLedgerTests(unittest.TestCase):
         self.assertNotIn("CODEX_HOME", command)
         pre_tool_use = hooks["hooks"]["PreToolUse"][0]
         self.assertEqual(pre_tool_use["matcher"], "Agent|mcp__t3_code_direct__delegate_task")
-        self.assertIn("spawn_guard.py", pre_tool_use["hooks"][0]["command"])
+        for key in ("command", "commandWindows"):
+            self.assertIn('spawn_guard.py" --codex-native', pre_tool_use["hooks"][0][key])
 
     def test_initializer_creates_only_minimal_contract_and_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -1976,7 +1977,7 @@ class PackageContractTests(unittest.TestCase):
     def test_release_version_is_consistent(self) -> None:
         manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         version = manifest["version"]
-        self.assertEqual(version, "1.46.2")
+        self.assertEqual(version, "1.47.0")
         self.assertIn(f"v{version}", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn(f"- Version: {version}", (ROOT / "docs/PROJECT.md").read_text(encoding="utf-8"))
 

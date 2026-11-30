@@ -97,6 +97,7 @@ class RuntimeHookTests(unittest.TestCase):
             SPAWN_GUARD,
             {**self.event(tool_input), **event_fields},
             codex_home=self.codex_home,
+            arguments=("--codex-native",),
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         return None if not result.stdout else json.loads(result.stdout)
@@ -442,6 +443,22 @@ class RuntimeHookTests(unittest.TestCase):
                 "tier": "Fast",
             },
         )
+
+    def test_host_context_preserves_hook_owner_and_rejects_conflict(self) -> None:
+        args = ("--context", "--host-session-id", self.session_id)
+        for codex_id, status in [(None, 0), (self.session_id, 0), ("different", 2)]:
+            with self.subTest(codex_id=codex_id):
+                result = run_script(SESSION_STATE, codex_home=self.codex_home,
+                                    arguments=args, cwd=self.repository, session_id=codex_id)
+                self.assertEqual(result.returncode, status, result.stderr)
+                if not status:
+                    self.assertEqual(json.loads(result.stdout)["owner"], self.owner())
+
+    def test_foreign_agent_does_not_require_codex_fields(self) -> None:
+        event = self.event({"description": "Read guide", "prompt": "Check the guide"})
+        result = run_script(SPAWN_GUARD, event, codex_home=self.codex_home)
+        self.assertEqual((result.returncode, result.stdout), (0, ""))
+        self.assertIsNotNone(self.guard(event["tool_input"]))
 
     def test_context_requires_session_environment(self) -> None:
         result = run_script(

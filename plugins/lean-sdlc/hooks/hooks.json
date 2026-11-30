@@ -31,8 +31,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${PLUGIN_ROOT}/skills/lean-sdlc/scripts/spawn_guard.py\"",
-            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\skills\\lean-sdlc\\scripts\\spawn_guard.py\"",
+            "command": "python3 \"${PLUGIN_ROOT}/skills/lean-sdlc/scripts/spawn_guard.py\" --codex-native",
+            "commandWindows": "py -3 \"%PLUGIN_ROOT%\\skills\\lean-sdlc\\scripts\\spawn_guard.py\" --codex-native",
             "timeout": 3
           }
         ]

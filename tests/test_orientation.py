@@ -8,14 +8,14 @@ import unittest
 from tests.test_task_ledger import SCRIPTS, run, TASKS, initialize_repository, write_ledger
 
 sys.path.insert(0, str(SCRIPTS))
-from startup_contract import contract_status, read_template_block, upgrade_text
+from startup_contract import contract_status, extract_managed_block, read_template_block, upgrade_text
 from updates import refresh
 
 
 class OrientationTests(unittest.TestCase):
     def test_old_current_custom_and_conflicting(self):
         current = read_template_block()
-        old = current.replace("non-routine task transactions", "task transactions")
+        old = extract_managed_block((Path(__file__).parent / "fixtures/AGENTS-v1.46.2.txt").read_text())
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             path = root / "AGENTS.md"

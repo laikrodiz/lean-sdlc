@@ -65,10 +65,10 @@ After accepting a T3 Engineer’s work and recording its checks, the Lead archiv
 
 Requirements: Git, Python 3, and Codex with plugin support.
 
-These commands install the immutable v1.46.2 release:
+These commands install the immutable v1.47.0 release:
 
 ~~~bash
-git clone --depth 1 --branch v1.46.2 https://github.com/laikrodiz/lean-sdlc.git
+git clone --depth 1 --branch v1.47.0 https://github.com/laikrodiz/lean-sdlc.git
 cd lean-sdlc
 codex plugin marketplace add .
 codex plugin add lean-sdlc@lean-sdlc
@@ -77,6 +77,8 @@ codex plugin add lean-sdlc@lean-sdlc
 After installation or an upgrade, review the Lean-SDLC hooks in Codex. Trust the reviewed hooks, restart Codex, and start a new chat in your project. An untrusted launch hook cannot block an agent.
 
 Begin with `Use $lean-sdlc to` and say what you need: discuss an idea, make a plan, or plan and implement a change. In an existing Lean-SDLC project, you can ask to continue a task or [upgrade the project](plugins/lean-sdlc/skills/lean-sdlc/references/ledger.md#initialization-and-upgrade); upgrades preserve your project documents, custom rules, and task history.
+
+Outside Codex, load the skill using your host’s own mechanism. For task ownership, use the startup hook’s owner when available. Otherwise pass the host’s stable conversation ID to `session_state.py --context --host-session-id ID`. In T3, use `currentThreadId` from `t3_thread_list`. If no trusted ID is available, stop before editing. The bundled hook registration targets Codex; do not copy its `--codex-native` flag to another host. The T3 delegation guard checks T3 launches when the host runs that hook.
 
 ## Details
 

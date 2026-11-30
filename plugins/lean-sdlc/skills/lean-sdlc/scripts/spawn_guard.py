@@ -150,6 +150,9 @@ def _validate_t3(args: Any, root: Path, cwd: Path, owner: str) -> str | None:
 def main() -> int:
     try:
         event = json.load(sys.stdin)
+        tool = event.get("tool_name") if isinstance(event, dict) else None
+        if tool != T3_DELEGATE and not (tool == "Agent" and sys.argv[1:] == ["--codex-native"]):
+            return 0  # Other hosts own their native tool schema.
         session_id = event["session_id"]
         cwd = event["cwd"]
         tool_input = event.get("tool_input")

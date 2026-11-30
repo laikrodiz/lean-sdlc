@@ -211,7 +211,11 @@ def _arguments() -> argparse.Namespace:
         action="store_false",
         help="use the standard child tier",
     )
-    return parser.parse_args()
+    parser.add_argument("--host-session-id", help="stable current conversation ID supplied by the host")
+    args = parser.parse_args()
+    if args.host_session_id is not None and not args.context:
+        parser.error("--host-session-id requires --context")
+    return args
 
 
 def _verify_recovery(context: dict[str, str], repo: str, owner: str) -> None:
@@ -242,10 +246,16 @@ def _verify_recovery(context: dict[str, str], repo: str, owner: str) -> None:
         raise ValueError("installed plugin manifest does not match")
 
 
-def _run_context(recover: list[str] | None = None) -> int:
+def _run_context(recover: list[str] | None = None, host_id: str | None = None) -> int:
     session_id = os.environ.get("CODEX_SESSION_ID", "")
+    if host_id is not None:
+        if not host_id.strip() or host_id != host_id.strip():
+            raise ValueError("host session ID is empty or malformed")
+        if session_id and session_id != host_id:
+            raise ValueError("conflicting session identities; use the host startup context")
+        session_id = host_id
     if not session_id:
-        raise ValueError("CODEX_SESSION_ID is unavailable")
+        raise ValueError("CODEX_SESSION_ID is unavailable; supply the host's stable conversation ID via --host-session-id")
     try:
         cwd = os.getcwd()
     except OSError as exc:
@@ -277,7 +287,7 @@ def _run_cli(arguments: argparse.Namespace) -> int:
             raise ValueError(
                 "--context cannot be combined with --owner, --upgrade, or child-tier options"
             )
-        return _run_context(arguments.recover_context)
+        return _run_context(arguments.recover_context, arguments.host_session_id)
     if arguments.owner is None:
         return 0
     try:
