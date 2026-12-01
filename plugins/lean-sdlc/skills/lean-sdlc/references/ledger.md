@@ -50,6 +50,8 @@ Keep the same session. On failure, stop without edits. On success, reload the en
 
 ### Existing projects and release notices
 
+On an authorized documentation upgrade, inventory existing owners first. Preserve decisions, IDs and task history. Attach rule metadata to still-active constraints in place and enable routing in PROJECT only when needed. Audit the routes before handoff. Do not copy historical tasks or infer events from chat. Event storage needs no migration or setup.
+
 Startup compares the project's managed block with the loaded template offline. On review or conflicting ledgers, stop affected writes. Never use repair to bypass review. Keep historical documents and local rules. During an authorized documentation upgrade, add topic pointers to PROJECT from existing sources; do not reconstruct missing reasons. Preview any proposed move or deletion separately.
 
 Default: pinned. At the user's explicit request, run `scripts/updates.py follow-stable` once on the workstation using Python; `pin` turns it off. In follow-stable mode, on authorized execution run `updates.py refresh`. It checks official stable tags at most once per day. Offline, use the cached result. If the reported version exceeds the installed version, notify; do not install packages or trust hooks. Read-only work never refreshes or migrates.

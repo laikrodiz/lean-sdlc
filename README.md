@@ -39,15 +39,29 @@ Only eligible small, reversible tasks (those with settled boundaries and a passi
 
 ## Project memory and docs
 
-Lean-SDLC keeps project memory in three core files:
+Lean-SDLC stores project memory in plain files, with no database, chat indexing, or per-turn logging:
 
 - `AGENTS.md`: a small workflow entry point plus your repository's own custom rules.
-- `docs/PROJECT.md`: the one required shared project document (purpose, scope, constraints, observable success, and current stage and version).
-- `tasks.csv`: a local, gitignored ledger at the repository root tracking task IDs, owners, dependencies, acceptance criteria, proof, and evidence.
+- `docs/PROJECT.md`: the one required shared project document (current intent, scope, constraints, observable success, stage, and version).
+- `tasks.csv`: a local, Git-ignored ledger at the repository root tracking task IDs, owners, dependencies, acceptance criteria, proof, and evidence.
+- `.lean-events/events.jsonl`: an optional local, append-only, Git-ignored log of private sourced external events, created automatically on first capture.
 
-For a fresh chat, start in `docs/PROJECT.md`. Look up a user term, follow its link to the reason, then inspect the named code or test. If the reason was never recorded, the agent says so. Existing projects can adopt these pointers without moving old files. Projects are pinned by default; see the [opt-in release policy](plugins/lean-sdlc/skills/lean-sdlc/references/ledger.md#existing-projects-and-release-notices).
+In a fresh chat, the agent starts in `docs/PROJECT.md`, follows only the relevant owner links, and checks the named code, configuration, or tests. If no source records why a decision was made, the agent says so instead of inventing policy. Existing projects keep their files and stay pinned by default; see the [opt-in release policy](plugins/lean-sdlc/skills/lean-sdlc/references/ledger.md#existing-projects-and-release-notices).
 
-Lean-SDLC does **not** create a new document for every task. Every durable fact belongs in one authoritative place. Small doc edits happen alongside code under the Lead; substantial shared-doc work goes to the Maintainer. Optional documents are added only when a subject needs lasting shared detail: feature specs (`docs/features/FEAT-*.md`), technical decisions (`docs/decisions/DEC-*.md`), architecture notes (`docs/ARCHITECTURE.md` or `docs/architecture/ARCH-*.md`), or shared contracts for interfaces, data, and state machines. Operational instructions (`docs/OPERATIONS.md` or `docs/operations/OPS-*.md`) are recorded only after a build, package, deploy, or smoke procedure actually succeeds, never as unverified guesses. See the [documentation rules](plugins/lean-sdlc/skills/lean-sdlc/references/documentation.md) for the full layout.
+**Documentation ownership.** Lean-SDLC does not create a document per task. Every durable fact belongs in one authoritative owner: `docs/PROJECT.md` owns current intent, code and tests show actual behavior, decisions own reasons and constraints, tasks own work status, and the event log holds dated external facts rather than policy. Small doc edits happen alongside code under the Lead; substantial shared-doc work goes to the Maintainer. Optional documents are added only when a subject needs lasting shared detail: feature specs (`docs/features/FEAT-*.md`), decisions (`docs/decisions/DEC-*.md`), architecture notes (`docs/ARCHITECTURE.md` or `docs/architecture/ARCH-*.md`), shared contracts for interfaces, data, and state machines, or conditional overviews (`docs/SECURITY.md`, `docs/GLOSSARY.md`, `docs/VERIFICATION.md`). Operational procedures (`docs/OPERATIONS.md` or `docs/operations/OPS-*.md`) are recorded only after a build, package, deploy, or smoke run succeeds. See the [documentation rules](plugins/lean-sdlc/skills/lean-sdlc/references/documentation.md) for the full layout.
+
+**Routed active rules.** Durable instructions that future work must follow stay once in their owning document under `docs/`. Adding `Routed rules: enabled` to `docs/PROJECT.md` enables rule routing. Each routed rule carries a small `lean-rule` block with a stable ID and triggers for actions, resources, path globs, or code anchors (`global` applies only to rules all work needs). Before changing scope, the agent selects matching active rules, and before handoff it rechecks newly touched paths and resources against the actual diff. Superseded rules stay in their owner marked `superseded`, while the successor names the replaced ID and reason. Legacy docs without metadata remain valid, and existing projects can route rules as topics change.
+
+**Private external events and corrections.** During authorized work, Lean-SDLC captures sourced external changes that alter next steps (such as an order placed, a revised supplier commitment, an approval, or a measurement on a named revision that invalidates an assumption). A direct request to record an update authorizes only that entry. Read-only discussion or planning never writes to the log; if a consequential fact comes up, the agent notes once that it remains unrecorded. Guesses, proposals, routine code edits, ordinary test runs, and ledger transitions are skipped. Entries distinguish estimates, commitments, and measurements in plain language and store safe source pointers rather than private mail, credentials, or sensitive payloads. Because the log is append-only, corrections append a new entry referencing the earlier event ID rather than editing history.
+
+**Retrieval and limits.** Before relevant external work, the agent queries `.lean-events/events.jsonl` by stable source identifiers, recent entries, or alternate terms when aliases differ; ordinary code changes need no event lookup. Keep these limits in mind:
+
+- Event history is evidence, never authority to act, and no match does not prove nothing happened.
+- Confirm current sources and applicable conditions before any irreversible action.
+- Milestone rule audits verify metadata, local links, and anchors, not runtime behavior or business intent.
+- `.lean-events/events.jsonl` stays private to the local checkout and is never published automatically. It survives new chats, not loss of the checkout, so include it in private backups.
+
+See [project memory](plugins/lean-sdlc/skills/lean-sdlc/references/project-memory.md) for rule format, event capture, and query commands.
 
 To check an existing project, ask: `Use $lean-sdlc to review storage in this project.` [Storage Review](plugins/lean-sdlc/skills/lean-sdlc/references/storage-review.md) investigates what takes space and proposes specific cleanup batches. It makes no changes and needs no project setup.
 
@@ -65,10 +79,10 @@ After accepting a T3 Engineer’s work and recording its checks, the Lead archiv
 
 Requirements: Git, Python 3, and Codex with plugin support.
 
-These commands install the immutable v1.47.0 release:
+These commands install the immutable v1.48.0 release:
 
 ~~~bash
-git clone --depth 1 --branch v1.47.0 https://github.com/laikrodiz/lean-sdlc.git
+git clone --depth 1 --branch v1.48.0 https://github.com/laikrodiz/lean-sdlc.git
 cd lean-sdlc
 codex plugin marketplace add .
 codex plugin add lean-sdlc@lean-sdlc

@@ -28,6 +28,9 @@ REQUIRED_PACKAGE_PATHS = (
     "skills/lean-sdlc/SKILL.md",
     "skills/lean-sdlc/protocols/parallel.md",
     "skills/lean-sdlc/scripts/parallel.py",
+    "skills/lean-sdlc/scripts/rules.py",
+    "skills/lean-sdlc/scripts/events.py",
+    "skills/lean-sdlc/references/project-memory.md",
 )
 EMPTY_LEDGER = "Task ID,Title,Status,Context,Dependencies,Owner,Acceptance Criteria,Proof,Evidence,Grade\n"
 

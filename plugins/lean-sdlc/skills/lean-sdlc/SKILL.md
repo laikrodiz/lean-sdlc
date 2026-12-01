@@ -17,6 +17,8 @@ When evidence strength affects safety, root cause, acceptance, or a dispute, lab
 
 On first project contact, after restating intent, read `docs/PROJECT.md` first. Follow only the topic relevant to the request. Use named files, symbols and tests to explore how. If no source records why, say unknown; do not turn an inference into project policy.
 
+For routed rules in PROJECT, consequential external events or relevant history, use [project memory](references/project-memory.md). Select rules for the action, resources and paths; recheck new scope before handoff. Ordinary code edits need no event lookup or entry.
+
 ## Read only what applies
 
 - Discussion or investigation: [conversation](references/conversation.md).

@@ -4,6 +4,10 @@ This document records the first guided release-check procedure.
 
 ## Candidate release validation
 
+```lean-rule
+{"id":"release-check","applies":["action:release","resource:release-candidate"],"anchors":["scripts/release_check.py"]}
+```
+
 ### Status
 
 Active as a recorded procedure. Each release candidate requires a fresh run. The last result applies only to its recorded inputs.

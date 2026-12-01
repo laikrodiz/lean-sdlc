@@ -6,6 +6,12 @@ An initialized project needs `AGENTS.md`, `docs/PROJECT.md`, and root `tasks.csv
 
 `AGENTS.md` is a small workflow entry plus custom project rules, not a copy of the skill. `docs/PROJECT.md` is the only mandatory shared project document. It owns problem and user, intended outcome, scope, constraints, assumptions, observable success, current stage, version promise, and exit evidence. Use the terms users search for. Name the active promise and reason once, then point to the owning guide, entry point or test. Separate expected benefit from measured value. Never invent a missing reason.
 
+## One owner per fact
+
+PROJECT owns current intent. Code, configuration and tests show actual behavior. A decision owns the reason and applicable constraint, not another copy of implementation. Tasks own work status. The [event log](project-memory.md) owns dated external observations and commitments, not instructions. Link to an existing owner instead of repeating it. A code comment may explain a non-obvious external constraint or public contract; omit narration. Prefer a check for an enforceable invariant.
+
+When a change touches a documented command, anchor, interface or resource, recheck only its owners. If implementation violates accepted intent, fix the regression within authority. If intent changed with approval, supersede the decision with its reason. If only the description drifted, fix it. If unclear, show the open divergence and ask; never edit a promise to hide a failure. At release or stage exit, audit active owners and classify clean, changed or blocked; report changes and blockers only. Existing projects keep their documents; route active rules as touched, without speculative backfill.
+
 ## Changed documentation
 
 Lead identifies documentation changes from affected facts and document owners. Lead makes small edits alongside code; Maintainer handles substantive shared-document work, not an assessment for every task. No no-change report is required when shared truth remains accurate. Within an assignment, check required updates, optional-document triggers, and affected unchanged documents. Do not create documents merely to show activity.
@@ -14,6 +20,8 @@ Lead supplies the behavior and decision delta and approves meaning or document s
 
 Finalize required usage and safety instructions before handoff. Verify changed commands needed for acceptance exactly as documented, only when safe and authorized. A different launcher or flag is not proof. Report unverified commands; missing essential proof blocks closure.
 
+Keep brief global decisions in PROJECT, local decisions beside their subject, and separate DEC files only for independently useful reasoning. Generate reference tables of current settings from their owner. Derive test expectations from approved promises, not the code under test. Two owners for the same question and scope are a conflict even when their identifiers differ; do not silently prefer the newest. A helper can detect duplicate IDs, not semantic contradictions.
+
 ## Optional families and triggers
 
 Create a document only when its subject needs durable shared detail:
@@ -21,7 +29,7 @@ Create a document only when its subject needs durable shared detail:
 | Family | Owns and trigger |
 | --- | --- |
 | `docs/features/FEAT-*.md` | One durable user-visible behavior too detailed for PROJECT. |
-| `docs/decisions/DEC-*.md` | One costly, easily forgotten, or repeatedly disputed technical choice. |
+| `docs/decisions/DEC-*.md` | One durable product, business or technical choice whose reason future work must preserve. Keep related rules with their owner. |
 | `docs/architecture/ARCH-*.md` | One subsystem or responsibility boundary needing independent explanation. |
 | `docs/state-machines/STATE-*.md` | One lifecycle with meaningful states and transitions. |
 | `docs/interfaces/IFACE-*.md` | One shared or external input, output, error, or compatibility contract. |
