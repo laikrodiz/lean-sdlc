@@ -109,6 +109,19 @@ def write_document_family(
 
 
 class TaskLedgerTests(unittest.TestCase):
+    def test_summary_precedes_final_table_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            write_ledger(repo, "TASK-001,Feature,Done,Project,,12345678,Works,Check,Passed\n")
+            args = ("table", "TASK-001")
+            summary = "Finished <review> & checks."
+            original = task(repo, *args).stdout
+            self.assertEqual(task(repo, *args, "--summary", summary).stdout, summary + "\n\n" + original)
+            document = json.loads(task(repo, *args, "--summary", summary, "--html-json").stdout)["html"]
+            self.assertLess(document.index("Finished &lt;review&gt; &amp; checks."), document.index("<table"))
+            self.assertNotIn("<review>", document)
+            self.assertNotIn("<p", task(repo, *args, "--html").stdout)
+
     def test_table_omits_only_identical_acceptance_without_changing_ledger(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -1977,7 +1990,7 @@ class PackageContractTests(unittest.TestCase):
     def test_release_version_is_consistent(self) -> None:
         manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         version = manifest["version"]
-        self.assertEqual(version, "1.48.1")
+        self.assertEqual(version, "1.48.2")
         self.assertIn(f"v{version}", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn(f"- Version: {version}", (ROOT / "docs/PROJECT.md").read_text(encoding="utf-8"))
 

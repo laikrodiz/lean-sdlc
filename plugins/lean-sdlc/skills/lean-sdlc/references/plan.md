@@ -49,6 +49,8 @@ Choose the display path before running the table command. In T3, look up `html_p
 
 If an upgrade removed the helper, follow [helper recovery](ledger.md#missing-installed-helper) and retry the display once. Show one table per update. Refresh on request or material plan changes. At handoff, compare the last displayed statuses with the reconciled ledger. If any displayed status changed, regenerate and show one current table using the display path above. Otherwise omit the duplicate. Keep blockers in plain text.
 
+For a final table, pass the handoff summary with `--summary` on either display path, including fallback. Put the result, proof and limits before the rows in that one output; do not repeat them below it. Use plain text in the HTML summary. Omit the option for planning tables. If no final table is needed, give the summary normally.
+
 After accepting proof, close the task directly through the helper, confirm success, and show Done. Report transaction failures immediately. Pause affected work; never bypass dependencies. Follow [common](../protocols/common.md) for sequencing and waits.
 
 For multiple tasks, optionally mirror `TASK-NNN — Title` in `update_plan` when available. Map Planned/In Progress/Done to `pending`/`in_progress`/`completed`. The ledger remains authoritative.

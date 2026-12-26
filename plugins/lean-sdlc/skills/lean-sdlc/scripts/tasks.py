@@ -120,6 +120,7 @@ def parser() -> argparse.ArgumentParser:
 
     table = subparsers.add_parser("table", help="Render selected confirmed tasks in request order")
     table.add_argument("task_ids", nargs="+")
+    table.add_argument("--summary", help="Handoff summary to display before the final task rows")
     output = table.add_mutually_exclusive_group()
     output.add_argument("--html", action="store_true", help="Print a self-contained, read-only HTML task table instead of Markdown")
     output.add_argument("--html-json", action="store_true", help="Return the HTML task table in a JSON object for preview tools")
@@ -473,7 +474,7 @@ def dependency_closure(
     return ordered
 
 
-def emit_table(rows: list[dict[str, str]], html: bool, html_json: bool) -> None:
+def emit_table(rows: list[dict[str, str]], html: bool, html_json: bool, summary: str = "") -> None:
     headers = ("Task ID", "Outcome", "Done when", "Status")
     cells = (
         (row["Task ID"], row["Title"] + (f" ({row['Grade']})" if row.get("Grade") else ""),
@@ -502,7 +503,10 @@ tr[data-state="Done"] td:last-child::before{background:var(--success,teal);borde
 tr[data-state="In Progress"] td:last-child::before{background:var(--info,steelblue);border:0}
 @media(max-width:505px){tbody tr{grid-template-columns:minmax(0,1fr) auto;
  grid-template-areas:"id state" "outcome outcome" "criteria criteria"}td:nth-child(2){margin-top:3px}}
-</style><table aria-label="Task snapshot"><thead><tr>"""]
+</style>"""]
+        if summary:
+            lines.append(f'<p style="white-space:pre-line;overflow-wrap:anywhere">{escape(summary)}</p>')
+        lines.append('<table aria-label="Task snapshot"><thead><tr>')
         lines.append("".join(f'<th scope="col">{h}</th>' for h in headers) + "</tr></thead><tbody>")
         for values in cells:
             lines.append(f'<tr data-state="{escape(values[-1])}">' + "".join(f"<td>{escape(v)}</td>" for v in values) + "</tr>")
@@ -512,6 +516,8 @@ tr[data-state="In Progress"] td:last-child::before{background:var(--info,steelbl
         else:
             sys.stdout.write(document)
         return
+    if summary:
+        print(summary + "\n")
     print("| " + " | ".join(headers) + " |")
     print("| --- | --- | --- | --- |")
     for values in cells:
@@ -654,7 +660,7 @@ def main() -> int:
             require_integrity(rows)
             if args.command == "table":
                 selected = [find_task(rows, key) for key in dict.fromkeys(args.task_ids)]
-                emit_table(selected, args.html, args.html_json)
+                emit_table(selected, args.html, args.html_json, args.summary or "")
             elif args.command == "overview":
                 emit_overview(rows)
             elif args.command == "ready":

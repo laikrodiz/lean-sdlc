@@ -39,7 +39,7 @@ Hosted task services, dashboards, telemetry, and automatic discovery or proposal
 ## Current stage and version
 
 - Stage: Evolution.
-- Version: 1.48.1.
+- Version: 1.48.2.
 - Routed rules: enabled. Select the active rules for the affected work.
 - Version goal: Recover project intent and sourced external events across chats without reading a transcript or maintaining a second rulebook.
 - Exit evidence: Require fresh [candidate checks](OPERATIONS.md), version checks, exact remote commit and tag on `origin/main`, and byte-for-byte installed/source equality. Confirm selected-repository isolation, upgrade and structural checks, a live support-profile check, and final ledger reconciliation.
